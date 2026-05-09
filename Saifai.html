@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saif AI</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#000,#111,#222);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+}
+
+.container{
+    width:95%;
+    max-width:450px;
+    height:95vh;
+    background:#111;
+    border-radius:25px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    box-shadow:0 0 20px rgba(0,0,0,0.6);
+}
+
+.header{
+    background:#00aaff;
+    padding:18px;
+    text-align:center;
+    font-size:26px;
+    font-weight:bold;
+}
+
+.chat-box{
+    flex:1;
+    padding:15px;
+    overflow-y:auto;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    background:#000;
+}
+
+.message{
+    padding:12px 15px;
+    border-radius:18px;
+    max-width:80%;
+    word-wrap:break-word;
+    line-height:1.5;
+}
+
+.user{
+    background:#00aaff;
+    align-self:flex-end;
+}
+
+.ai{
+    background:#333;
+    align-self:flex-start;
+}
+
+.input-area{
+    display:flex;
+    padding:12px;
+    background:#111;
+    border-top:1px solid #333;
+}
+
+input{
+    flex:1;
+    padding:12px;
+    border:none;
+    border-radius:20px;
+    outline:none;
+    background:#222;
+    color:white;
+    font-size:16px;
+}
+
+button{
+    margin-left:10px;
+    padding:12px 18px;
+    border:none;
+    border-radius:20px;
+    background:#00aaff;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0077aa;
+}
+
+.footer{
+    background:#000;
+    text-align:center;
+    color:#888;
+    font-size:12px;
+    padding:8px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        🤖 Saif AI
+    </div>
+
+    <div class="chat-box" id="chatBox">
+
+        <div class="message ai">
+            Hello 👋 I am Saif AI.<br><br>
+            I can answer questions about:
+            <br>• Science
+            <br>• Maths
+            <br>• Coding
+            <br>• Games
+            <br>• India
+            <br>• Computers
+            <br>• General Knowledge
+        </div>
+
+    </div>
+
+    <div class="input-area">
+        <input type="text" id="userInput" placeholder="Ask anything...">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+
+    <div class="footer">
+        Produced bySaif imam
+    </div>
+
+</div>
+
+<script>
+
+function aiReply(message){
+
+    let msg = message.toLowerCase();
+
+    // Greetings
+    if(msg.includes("hello") || msg.includes("hi")){
+        return "Hello 👋 How can I help you today?";
+    }
+
+    // Name
+    else if(msg.includes("your name")){
+        return "My name is Saif AI 🤖";
+    }
+
+    // HTML
+    else if(msg.includes("html")){
+        return "HTML is used to create websites 🌐";
+    }
+
+    // CSS
+    else if(msg.includes("css")){
+        return "CSS is used to style websites 🎨";
+    }
+
+    // JavaScript
+    else if(msg.includes("javascript")){
+        return "JavaScript makes websites interactive ⚡";
+    }
+
+    // Python
+    else if(msg.includes("python")){
+        return "Python is a powerful programming language 🐍";
+    }
+
+    // India
+    else if(msg.includes("india")){
+        return "India is a country in Asia. Capital: New Delhi 🇮🇳";
+    }
+
+    // Game
+    else if(msg.includes("game")){
+        return "I can help you create games 🎮";
+    }
+
+    // Maths
+    else if(msg.includes("2+2")){
+        return "2 + 2 = 4";
+    }
+
+    // Science
+    else if(msg.includes("science")){
+        return "Science helps us understand the world 🔬";
+    }
+
+    // Computer
+    else if(msg.includes("computer")){
+        return "A computer is an electronic machine 💻";
+    }
+
+    // AI
+    else if(msg.includes("ai")){
+        return "AI means Artificial Intelligence 🤖";
+    }
+
+    // Time
+    else if(msg.includes("time")){
+        let now = new Date();
+        return "Current time is: " + now.toLocaleTimeString();
+    }
+
+    // Date
+    else if(msg.includes("date")){
+        let now = new Date();
+        return "Today's date is: " + now.toDateString();
+    }
+
+    // Joke
+    else if(msg.includes("joke")){
+        return "Why did the computer go to school? Because it wanted to improve its bytes 😂";
+    }
+
+    // Bye
+    else if(msg.includes("bye")){
+        return "Goodbye 👋 Have a great day!";
+    }
+
+    // Default
+    else{
+        return "You said: " + message + " 😊";
+    }
+}
+
+function sendMessage(){
+
+    let input = document.getElementById("userInput");
+    let message = input.value;
+
+    if(message.trim() === ""){
+        return;
+    }
+
+    let chatBox = document.getElementById("chatBox");
+
+    // User Message
+    let userDiv = document.createElement("div");
+    userDiv.classList.add("message","user");
+    userDiv.innerText = message;
+    chatBox.appendChild(userDiv);
+
+    // AI Reply
+    let aiDiv = document.createElement("div");
+    aiDiv.classList.add("message","ai");
+
+    setTimeout(() => {
+
+        aiDiv.innerText = aiReply(message);
+        chatBox.appendChild(aiDiv);
+
+        chatBox.scrollTop = chatBox.scrollHeight;
+
+    },500);
+
+    input.value = "";
+
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+// Enter key support
+document.getElementById("userInput")
+.addEventListener("keypress", function(event){
+
+    if(event.key === "Enter"){
+        sendMessage();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
